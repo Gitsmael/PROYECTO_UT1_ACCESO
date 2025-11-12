@@ -8,30 +8,23 @@ import java.util.Set;
 public class LeerConfig {
 
     public static void main(String[] args) {
-        // Crear objeto Properties
         Properties configuracion = new Properties();
 
         try {
-            // Cargar el archivo de configuración
-            configuracion.load(new FileReader("src/config.properties"));
+            // Cargar el archivo de configuración (en la raíz del proyecto)
+            configuracion.load(new FileReader("src/resources/config.properties"));
 
-            // Obtener la lista de ciudades (claves del archivo)
+            // Obtener todas las claves (ciudades)
             Set<String> ciudades = configuracion.stringPropertyNames();
 
-            System.out.println("=== Ciudades disponibles ===");
+            System.out.println("=== LISTA DE CIUDADES Y SUS URL JSON ===\n");
+
+            // Recorrer todas las ciudades y mostrar sus URLs
             for (String ciudad : ciudades) {
-                System.out.println("- " + ciudad);
-            }
-
-            // Ejemplo: obtener la URL JSON de una ciudad concreta
-            String ciudadBuscada = "belem"; // puedes cambiarlo por otra
-            String fichero = configuracion.getProperty(ciudadBuscada);
-
-            if (fichero != null) {
-                System.out.println("\nURL JSON para " + ciudadBuscada + ":");
-                System.out.println(fichero);
-            } else {
-                System.out.println("\nLa ciudad '" + ciudadBuscada + "' no está en el archivo de configuración.");
+                String url = configuracion.getProperty(ciudad);
+                System.out.println("Ciudad: " + ciudad);
+                System.out.println("URL: " + url);
+                System.out.println("-------------------------------");
             }
 
         } catch (IOException e) {
