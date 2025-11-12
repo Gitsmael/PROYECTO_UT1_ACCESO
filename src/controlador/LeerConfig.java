@@ -5,6 +5,13 @@ import java.io.IOException;
 import java.util.Properties;
 import java.util.Set;
 
+import com.fasterxml.jackson.core.JsonProcessingException;
+import com.fasterxml.jackson.databind.JsonNode;
+import com.fasterxml.jackson.databind.ObjectMapper;
+import com.fasterxml.jackson.databind.node.ArrayNode;
+import com.fasterxml.jackson.databind.node.IntNode;
+import com.fasterxml.jackson.databind.node.ObjectNode;
+
 public class LeerConfig {
 
     public static void main(String[] args) {
@@ -16,9 +23,10 @@ public class LeerConfig {
 
             // Obtener todas las claves (ciudades)
             Set<String> ciudades = configuracion.stringPropertyNames();
+            
 
             System.out.println("=== LISTA DE CIUDADES Y SUS URL JSON ===\n");
-
+            //PropertyName es la ciudad y property es la url
             // Recorrer todas las ciudades y mostrar sus URLs
             for (String ciudad : ciudades) {
                 String url = configuracion.getProperty(ciudad);
@@ -28,7 +36,7 @@ public class LeerConfig {
             }
 
         } catch (IOException e) {
-            System.err.println("Error al leer el archivo de configuración: " + e.getMessage());
+            System.out.println("Error al leer el archivo de configuración: " + e.getMessage());
         }
     }
 }

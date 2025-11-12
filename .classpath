@@ -15,5 +15,14 @@
 	<classpathentry kind="lib" path="C:/Users/Usuario/Desktop/JSON/jackson-databind-2.9.9.jar"/>
 	<classpathentry kind="lib" path="C:/Users/Usuario/Desktop/JSON/jackson-databind-2.9.9-javadoc.jar"/>
 	<classpathentry kind="lib" path="C:/Users/Usuario/Desktop/JSON/jackson-databind-2.9.9-sources.jar"/>
+	<classpathentry kind="lib" path="C:/Users/Ismael/Desktop/2ºDAM/ACCESO/Librerías JSON-20251104/jackson-annotations-2.9.9.jar"/>
+	<classpathentry kind="lib" path="C:/Users/Ismael/Desktop/2ºDAM/ACCESO/Librerías JSON-20251104/jackson-annotations-2.9.9-javadoc.jar"/>
+	<classpathentry kind="lib" path="C:/Users/Ismael/Desktop/2ºDAM/ACCESO/Librerías JSON-20251104/jackson-annotations-2.9.9-sources.jar"/>
+	<classpathentry kind="lib" path="C:/Users/Ismael/Desktop/2ºDAM/ACCESO/Librerías JSON-20251104/jackson-core-2.9.9.jar"/>
+	<classpathentry kind="lib" path="C:/Users/Ismael/Desktop/2ºDAM/ACCESO/Librerías JSON-20251104/jackson-core-2.9.9-javadoc.jar"/>
+	<classpathentry kind="lib" path="C:/Users/Ismael/Desktop/2ºDAM/ACCESO/Librerías JSON-20251104/jackson-core-2.9.9-sources.jar"/>
+	<classpathentry kind="lib" path="C:/Users/Ismael/Desktop/2ºDAM/ACCESO/Librerías JSON-20251104/jackson-databind-2.9.9.jar"/>
+	<classpathentry kind="lib" path="C:/Users/Ismael/Desktop/2ºDAM/ACCESO/Librerías JSON-20251104/jackson-databind-2.9.9-javadoc.jar"/>
+	<classpathentry kind="lib" path="C:/Users/Ismael/Desktop/2ºDAM/ACCESO/Librerías JSON-20251104/jackson-databind-2.9.9-sources.jar"/>
 	<classpathentry kind="output" path="bin"/>
 </classpath>
