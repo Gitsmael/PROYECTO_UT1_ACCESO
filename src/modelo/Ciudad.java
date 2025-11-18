@@ -1,55 +1,41 @@
 package modelo;
 
+import java.util.ArrayList;
+import java.util.List;
+
 public class Ciudad {
 
-	private String nombre, fecha, maxTemp, minTemp;
-	private int codigoIcono;
-	
-	public Ciudad(String nombre, String fecha, String maxTemp, String minTemp, int codigoIcono) {
-		this.nombre = nombre;
-		this.fecha = fecha;
-		this.maxTemp = maxTemp;
-		this.minTemp = minTemp;
-		this.codigoIcono = codigoIcono;
-	}
+    private String nombre;
+    private List<Pronostico> pronosticos = new ArrayList<>();
 
-	public String getNombre() {
-		return nombre;
-	}
+    // Clase interna para no crear más archivos
+    public static class Pronostico {
+        private String fecha;
+        private String maxTemp;
+        private String minTemp;
+        private int codigoIcono;
 
-	public void setNombre(String nombre) {
-		this.nombre = nombre;
-	}
+        public Pronostico(String fecha, String maxTemp, String minTemp, int codigoIcono) {
+            this.fecha = fecha;
+            this.maxTemp = maxTemp;
+            this.minTemp = minTemp;
+            this.codigoIcono = codigoIcono;
+        }
 
-	public String getFecha() {
-		return fecha;
-	}
+        public String getFecha() { return fecha; }
+        public String getMaxTemp() { return maxTemp; }
+        public String getMinTemp() { return minTemp; }
+        public int getCodigoIcono() { return codigoIcono; }
+    }
 
-	public void setFecha(String fecha) {
-		this.fecha = fecha;
-	}
+    public Ciudad(String nombre) {
+        this.nombre = nombre;
+    }
 
-	public String getMaxTemp() {
-		return maxTemp;
-	}
+    public void addPronostico(Pronostico p) {
+        pronosticos.add(p);
+    }
 
-	public void setMaxTemp(String maxTemp) {
-		this.maxTemp = maxTemp;
-	}
-
-	public String getMinTemp() {
-		return minTemp;
-	}
-
-	public void setMinTemp(String minTemp) {
-		this.minTemp = minTemp;
-	}
-
-	public int getCodigoIcono() {
-		return codigoIcono;
-	}
-
-	public void setCodigoIcono(int codigoIcono) {
-		this.codigoIcono = codigoIcono;
-	}
+    public String getNombre() { return nombre; }
+    public List<Pronostico> getPronosticos() { return pronosticos; }
 }
