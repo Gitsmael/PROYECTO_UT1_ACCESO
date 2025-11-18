@@ -3,6 +3,7 @@ package vista;
 import java.awt.CardLayout;
 import java.awt.EventQueue;
 import java.awt.Image;
+import java.util.List;
 import java.awt.Color;
 import java.awt.Font;
 
@@ -13,6 +14,11 @@ import javax.swing.JFrame;
 import javax.swing.JLabel;
 import javax.swing.JPanel;
 import javax.swing.border.EmptyBorder;
+
+import controlador.Controlador;
+import controlador.LeerConfig;
+import modelo.Ciudad;
+
 import javax.swing.SwingConstants;
 
 public class Vista extends JFrame {
@@ -35,13 +41,14 @@ public class Vista extends JFrame {
     public JComboBox<String> comboBoxDias;
 
     // Componentes panelInformacion
-    public JComboBox<Object> comboBoxDiasInformacion;
+    public JComboBox<String> comboBoxDiasInformacion;
     public JLabel lblInformacionFecha, lblInformacionTempMAX, lblInformacionTempMIN;
     public JLabel lblFecha, lblTempMAX, lblTempMIN;
     public JLabel lblAfula;
     public JButton btnAfula;
     public JLabel lblMizpeRamon;
     public JButton btnMizpeRamon;
+    public JButton btnSalir;
 
     /**
      * Constructor
@@ -86,6 +93,7 @@ public class Vista extends JFrame {
         // -------------------------
         comboBoxDias = new JComboBox<>();
         comboBoxDias.setBounds(10, 10, 184, 26);
+        
         for (int i = 1; i <= 4; i++) {
             comboBoxDias.addItem("Día " + i);
         }
@@ -212,7 +220,7 @@ public class Vista extends JFrame {
         lblFecha.setHorizontalAlignment(JLabel.CENTER);
         panelInformacion.add(lblFecha);
 
-        lblTempMAX = new JLabel(" ");
+        lblTempMAX = new JLabel("");
         lblTempMAX.setFont(new Font("Arial", Font.BOLD, 18));
         lblTempMAX.setForeground(colorValores);
         lblTempMAX.setBounds(105, 291, 200, 31);
@@ -225,6 +233,19 @@ public class Vista extends JFrame {
         lblTempMIN.setBounds(505, 303, 200, 31);
         lblTempMIN.setHorizontalAlignment(JLabel.CENTER);
         panelInformacion.add(lblTempMIN);
+        
+        btnSalir = new JButton("Salir");
+        btnSalir.setBounds(0, 0, 141, 41);
+        btnSalir.setFont(new Font("Arial", Font.BOLD, 16));
+        btnSalir.setForeground(Color.WHITE);
+        btnSalir.setBackground(new Color(200, 0, 0)); // rojo oscuro
+        btnSalir.setFocusPainted(false);
+        btnSalir.setBorderPainted(false);
+        btnSalir.setContentAreaFilled(true); // si quieres que se vea el color de fondo
+        btnSalir.setOpaque(true);
+        btnSalir.setHorizontalAlignment(SwingConstants.CENTER);
+        panelInformacion.add(btnSalir);
+
     }
 
     /**
@@ -258,10 +279,18 @@ public class Vista extends JFrame {
         EventQueue.invokeLater(() -> {
             try {
                 Vista frame = new Vista();
+
+                // Cargar ciudades desde JSON
+                List<Ciudad> listaCiudades = LeerConfig.cargarDatosCiudades(); // Método que devuelve List<Ciudad>
+
+                // Crear controlador con vista y lista de ciudades
+                Controlador controlador = new Controlador(frame, listaCiudades);
+
                 frame.setVisible(true);
             } catch (Exception e) {
                 e.printStackTrace();
             }
         });
     }
+
 }
