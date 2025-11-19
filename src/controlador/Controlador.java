@@ -12,6 +12,7 @@ public class Controlador implements ActionListener {
     private Vista vista;
     private static List<Ciudad> ciudades;
     private boolean actualizandoCombo = false;
+    private String ciudadActual = null;
 
     public Controlador(Vista vista, List<Ciudad> ciudades) {
         this.vista = vista;
@@ -94,13 +95,24 @@ public class Controlador implements ActionListener {
         actualizandoCombo = true;
 
         String seleccionado = (String) origen.getSelectedItem();
+
         vista.comboBoxDias.setSelectedItem(seleccionado);
         vista.comboBoxDiasInformacion.setSelectedItem(seleccionado);
 
+        // 1) actualizar iconos (recibe String)
         actualizarImagenesPorDia(seleccionado);
+
+        // 2) actualizar info (recibe índice)
+        int indice = vista.comboBoxDiasInformacion.getSelectedIndex();
+        if (ciudadActual != null) {
+            mostrarInformacionCiudad(ciudadActual, indice);
+        }
 
         actualizandoCombo = false;
     }
+
+
+
 
     // ---------------------------------------
     // Actualizar iconos según día
@@ -132,6 +144,8 @@ public class Controlador implements ActionListener {
     // ---------------------------------------
     private void mostrarInformacionCiudad(String nombreCiudad, int dia) {
         if (dia < 0) return;
+
+        ciudadActual = nombreCiudad;  // <-- Guardamos la ciudad seleccionada
 
         Ciudad ciudad = null;
         for (Ciudad c : ciudades) {
