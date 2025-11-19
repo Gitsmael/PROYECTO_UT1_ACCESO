@@ -108,6 +108,13 @@ public class Controlador implements ActionListener {
         // 🔄 refrescar la ciudad seleccionada (si existía)
         if (ciudadActual != null) {
             mostrarInformacionCiudad(ciudadActual, dia);
+        // Actualizar iconos
+        actualizarImagenesPorDia(seleccionado);
+
+        // Actualizar info de ciudad sin cambiar panel
+        int indice = vista.comboBoxDiasInformacion.getSelectedIndex();
+        if (ciudadActual != null) {
+            actualizarInformacionCiudad(ciudadActual, indice);
         }
 
         actualizandoCombo = false;
@@ -178,4 +185,65 @@ public class Controlador implements ActionListener {
 
         abrirInformacion();
     }
+
+    // ---------------------------------------
+    // Actualizar iconos según día
+    // ---------------------------------------
+    private void actualizarImagenesPorDia(String dia) {
+        String rutaIcono = "";
+        switch (dia) {
+            case "Día 1": rutaIcono = "/img/sol.png"; break;
+            case "Día 2": rutaIcono = "/img/lluvia.png"; break;
+            case "Día 3": rutaIcono = "/img/nublado.png"; break;
+            case "Día 4": rutaIcono = "/img/tormenta.png"; break;
+        }
+
+        vista.ponerImagenEnBoton(vista.btnAfula, rutaIcono);
+        vista.ponerImagenEnBoton(vista.btnBeersheba, rutaIcono);
+        vista.ponerImagenEnBoton(vista.btnEilat, rutaIcono);
+        vista.ponerImagenEnBoton(vista.btnHaifa, rutaIcono);
+        vista.ponerImagenEnBoton(vista.btnJerusalem, rutaIcono);
+        vista.ponerImagenEnBoton(vista.btnLod, rutaIcono);
+        vista.ponerImagenEnBoton(vista.btnMizpeRamon, rutaIcono);
+        vista.ponerImagenEnBoton(vista.btnNazaret, rutaIcono);
+        vista.ponerImagenEnBoton(vista.btnTelAviv, rutaIcono);
+        vista.ponerImagenEnBoton(vista.btnTiberias, rutaIcono);
+        vista.ponerImagenEnBoton(vista.btnZefat, rutaIcono);
+    }
+
+ // ---------------------------------------
+ // Mostrar información de ciudad y abrir panel
+ // ---------------------------------------
+ private void mostrarInformacionCiudad(String nombreCiudad, int dia) {
+     ciudadActual = nombreCiudad;  // Guardamos ciudad seleccionada
+     actualizarInformacionCiudad(nombreCiudad, dia);
+     abrirInformacion();
+ }
+
+ // ---------------------------------------
+ // Actualizar datos de ciudad
+ // ---------------------------------------
+ private void actualizarInformacionCiudad(String nombreCiudad, int dia) {
+     if (dia < 0 || nombreCiudad == null) return;
+
+     Ciudad ciudad = null;
+     for (Ciudad c : ciudades) {
+         if (c.getNombre().equalsIgnoreCase(nombreCiudad)) {
+             ciudad = c;
+             vista.lblNombreCiudad.setText(nombreCiudad);
+             break;
+         }
+     }
+
+     if (ciudad != null && dia < ciudad.getPronosticos().size()) {
+         Ciudad.Pronostico pron = ciudad.getPronosticos().get(dia);
+         vista.lblFecha.setText(pron.getFecha());
+         vista.lblTempMAX.setText(pron.getMaxTemp() + "°C");
+         vista.lblTempMIN.setText(pron.getMinTemp() + "°C");
+     }
+ }
+
+
+    
+
 }
