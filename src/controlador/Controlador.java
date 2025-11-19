@@ -99,17 +99,18 @@ public class Controlador implements ActionListener {
         vista.comboBoxDias.setSelectedItem(seleccionado);
         vista.comboBoxDiasInformacion.setSelectedItem(seleccionado);
 
-        // 1) actualizar iconos (recibe String)
+        // Actualizar iconos
         actualizarImagenesPorDia(seleccionado);
 
-        // 2) actualizar info (recibe índice)
+        // Actualizar info de ciudad sin cambiar panel
         int indice = vista.comboBoxDiasInformacion.getSelectedIndex();
         if (ciudadActual != null) {
-            mostrarInformacionCiudad(ciudadActual, indice);
+            actualizarInformacionCiudad(ciudadActual, indice);
         }
 
         actualizandoCombo = false;
     }
+
 
 
 
@@ -139,32 +140,39 @@ public class Controlador implements ActionListener {
         vista.ponerImagenEnBoton(vista.btnZefat, rutaIcono);
     }
 
-    // ---------------------------------------
-    // Mostrar información de ciudad
-    // ---------------------------------------
-    private void mostrarInformacionCiudad(String nombreCiudad, int dia) {
-        if (dia < 0) return;
+ // ---------------------------------------
+ // Mostrar información de ciudad y abrir panel
+ // ---------------------------------------
+ private void mostrarInformacionCiudad(String nombreCiudad, int dia) {
+     ciudadActual = nombreCiudad;  // Guardamos ciudad seleccionada
+     actualizarInformacionCiudad(nombreCiudad, dia);
+     abrirInformacion();
+ }
 
-        ciudadActual = nombreCiudad;  // <-- Guardamos la ciudad seleccionada
+ // ---------------------------------------
+ // Actualizar datos de ciudad
+ // ---------------------------------------
+ private void actualizarInformacionCiudad(String nombreCiudad, int dia) {
+     if (dia < 0 || nombreCiudad == null) return;
 
-        Ciudad ciudad = null;
-        for (Ciudad c : ciudades) {
-            if (c.getNombre().equalsIgnoreCase(nombreCiudad)) {
-                ciudad = c;
-                vista.lblNombreCiudad.setText(nombreCiudad);
-                break;
-            }
-        }
+     Ciudad ciudad = null;
+     for (Ciudad c : ciudades) {
+         if (c.getNombre().equalsIgnoreCase(nombreCiudad)) {
+             ciudad = c;
+             vista.lblNombreCiudad.setText(nombreCiudad);
+             break;
+         }
+     }
 
-        if (ciudad != null && dia < ciudad.getPronosticos().size()) {
-            Ciudad.Pronostico pron = ciudad.getPronosticos().get(dia);
-            vista.lblFecha.setText(pron.getFecha());
-            vista.lblTempMAX.setText(pron.getMaxTemp() + "°C");
-            vista.lblTempMIN.setText(pron.getMinTemp() + "°C");
-        }
+     if (ciudad != null && dia < ciudad.getPronosticos().size()) {
+         Ciudad.Pronostico pron = ciudad.getPronosticos().get(dia);
+         vista.lblFecha.setText(pron.getFecha());
+         vista.lblTempMAX.setText(pron.getMaxTemp() + "°C");
+         vista.lblTempMIN.setText(pron.getMinTemp() + "°C");
+     }
+ }
 
-        abrirInformacion();
-    }
+
     
 
 }
