@@ -107,10 +107,6 @@ public class Vista extends JFrame {
         comboBoxDias = new JComboBox<>();
         comboBoxDias.setBounds(10, 10, 184, 26);
         
-        for (int i = 1; i <= 4; i++) {
-            comboBoxDias.addItem("Día " + i);
-        }
-        
         btnMizpeRamon = new JButton("");
         btnMizpeRamon.setBounds(297, 500, 40, 35);
         panelMapa.add(btnMizpeRamon);
@@ -267,9 +263,6 @@ public class Vista extends JFrame {
         // -------------------------
         comboBoxDiasInformacion = new JComboBox<>();
         comboBoxDiasInformacion.setBounds(252, 25, 279, 31);
-        for (int i = 1; i <= 4; i++) {
-            comboBoxDiasInformacion.addItem("Día " + i);
-        }
         panelInformacion.add(comboBoxDiasInformacion);
 
         lblInformacionFecha = new JLabel("Fecha:");

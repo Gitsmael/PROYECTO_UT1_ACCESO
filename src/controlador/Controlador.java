@@ -4,7 +4,6 @@ import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.util.List;
 import javax.swing.JComboBox;
-import javax.swing.JButton;
 import modelo.Ciudad;
 import vista.Vista;
 
@@ -38,12 +37,16 @@ public class Controlador implements ActionListener {
         // ComboBoxes de días
         vista.comboBoxDias.addActionListener(this);
         vista.comboBoxDiasInformacion.addActionListener(this);
-        
-        //PARA QUE EMPIECE EN EL DIA 1
-        
-        vista.comboBoxDias.setSelectedIndex(0);               // Día 1
-        vista.comboBoxDiasInformacion.setSelectedIndex(0);   // Día 1
-        actualizarImagenesPorDia(0); 
+
+        // Inicializar combos con fechas del JSON
+        inicializarCombosConFechas();
+
+        // Seleccionar primer día por defecto
+        vista.comboBoxDias.setSelectedIndex(0);
+        vista.comboBoxDiasInformacion.setSelectedIndex(0);
+
+        // Actualizar iconos para el primer día
+        actualizarImagenesPorDia(0);
     }
 
     @Override
@@ -71,25 +74,42 @@ public class Controlador implements ActionListener {
         else if (e.getSource() == vista.comboBoxDiasInformacion) sincronizarCombos(vista.comboBoxDiasInformacion);
     }
 
-    // -------------------------------------------------------
+    // ---------------------------------------
+    // Inicializar combos con fechas reales del JSON
+    // ---------------------------------------
+    private void inicializarCombosConFechas() {
+        if (ciudades == null || ciudades.isEmpty()) return;
+
+        vista.comboBoxDias.removeAllItems();
+        vista.comboBoxDiasInformacion.removeAllItems();
+
+        // Tomamos la primera ciudad como referencia para obtener las fechas
+        List<Ciudad.Pronostico> pronosticos = ciudades.get(0).getPronosticos();
+        for (Ciudad.Pronostico p : pronosticos) {
+            vista.comboBoxDias.addItem(p.getFecha());
+            vista.comboBoxDiasInformacion.addItem(p.getFecha());
+        }
+    }
+
+    // ---------------------------------------
     // Mostrar panel de información
-    // -------------------------------------------------------
+    // ---------------------------------------
     private void abrirInformacion() {
         vista.panelMapa.setVisible(false);
         vista.panelInformacion.setVisible(true);
     }
 
-    // -------------------------------------------------------
+    // ---------------------------------------
     // Volver al mapa
-    // -------------------------------------------------------
+    // ---------------------------------------
     private void abrirMapa() {
         vista.panelMapa.setVisible(true);
         vista.panelInformacion.setVisible(false);
     }
 
-    // -------------------------------------------------------
+    // ---------------------------------------
     // Sincronizar combos → actualizar iconos y datos sin cambiar panel
-    // -------------------------------------------------------
+    // ---------------------------------------
     private void sincronizarCombos(JComboBox<String> origen) {
         if (actualizandoCombo) return;
         actualizandoCombo = true;
@@ -111,9 +131,9 @@ public class Controlador implements ActionListener {
         actualizandoCombo = false;
     }
 
-    // -------------------------------------------------------
+    // ---------------------------------------
     // Actualizar iconos de todos los botones según el día
-    // -------------------------------------------------------
+    // ---------------------------------------
     private void actualizarImagenesPorDia(int dia) {
         if (ciudades == null || ciudades.isEmpty()) return;
 
@@ -133,9 +153,9 @@ public class Controlador implements ActionListener {
         vista.ponerImagenEnBoton(vista.btnZefat, icono);
     }
 
-    // -------------------------------------------------------
+    // ---------------------------------------
     // Obtener icono según código de pronóstico
-    // -------------------------------------------------------
+    // ---------------------------------------
     private String obtenerIconoSegunCodigo(int codigo) {
         if (codigo >= 2401 && codigo <= 2502) return "/img/sol.png";
         if (codigo >= 901  && codigo <= 2001) return "/img/lluvia.png";
@@ -144,18 +164,18 @@ public class Controlador implements ActionListener {
         return "/img/desconocido.png";
     }
 
-    // -------------------------------------------------------
+    // ---------------------------------------
     // Mostrar información de ciudad y abrir panel
-    // -------------------------------------------------------
+    // ---------------------------------------
     private void mostrarInformacionCiudad(String nombreCiudad, int dia) {
         ciudadActual = nombreCiudad;
         actualizarInformacionCiudad(nombreCiudad, dia);
         abrirInformacion();
     }
 
-    // -------------------------------------------------------
+    // ---------------------------------------
     // Actualizar solo los datos de la ciudad (sin cambiar panel)
-    // -------------------------------------------------------
+    // ---------------------------------------
     private void actualizarInformacionCiudad(String nombreCiudad, int dia) {
         if (dia < 0 || nombreCiudad == null) return;
 
