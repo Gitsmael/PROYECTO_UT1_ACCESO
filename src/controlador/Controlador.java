@@ -38,6 +38,12 @@ public class Controlador implements ActionListener {
         // ComboBoxes de días
         vista.comboBoxDias.addActionListener(this);
         vista.comboBoxDiasInformacion.addActionListener(this);
+        
+        //PARA QUE EMPIECE EN EL DIA 1
+        
+        vista.comboBoxDias.setSelectedIndex(0);               // Día 1
+        vista.comboBoxDiasInformacion.setSelectedIndex(0);   // Día 1
+        actualizarImagenesPorDia(0); 
     }
 
     @Override
@@ -51,9 +57,9 @@ public class Controlador implements ActionListener {
         else if (e.getSource() == vista.btnHaifa) mostrarInformacionCiudad("Haifa", diaSeleccionado);
         else if (e.getSource() == vista.btnJerusalem) mostrarInformacionCiudad("Jerusalem", diaSeleccionado);
         else if (e.getSource() == vista.btnLod) mostrarInformacionCiudad("Lod", diaSeleccionado);
-        else if (e.getSource() == vista.btnMizpeRamon) mostrarInformacionCiudad("MizpeRamon", diaSeleccionado);
+        else if (e.getSource() == vista.btnMizpeRamon) mostrarInformacionCiudad("Mizpe Ramon", diaSeleccionado);
         else if (e.getSource() == vista.btnNazaret) mostrarInformacionCiudad("Nazaret", diaSeleccionado);
-        else if (e.getSource() == vista.btnTelAviv) mostrarInformacionCiudad("TelAviv", diaSeleccionado);
+        else if (e.getSource() == vista.btnTelAviv) mostrarInformacionCiudad("Tel Aviv", diaSeleccionado);
         else if (e.getSource() == vista.btnTiberias) mostrarInformacionCiudad("Tiberias", diaSeleccionado);
         else if (e.getSource() == vista.btnZefat) mostrarInformacionCiudad("Zefat", diaSeleccionado);
 
