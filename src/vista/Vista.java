@@ -20,6 +20,8 @@ import controlador.LeerConfig;
 import modelo.Ciudad;
 
 import javax.swing.SwingConstants;
+import java.awt.event.ActionListener;
+import java.awt.event.ActionEvent;
 
 public class Vista extends JFrame {
 
@@ -50,6 +52,16 @@ public class Vista extends JFrame {
     public JButton btnMizpeRamon;
     public JButton btnSalir;
     public JLabel lblNombreCiudad;
+    public JLabel label;
+    public JLabel lblTelAviv;
+    public JLabel lblHaifa;
+    public JLabel lblZefat;
+    public JLabel lblJerusalem;
+    public JLabel lblNazaret;
+    public JLabel lblTiberia;
+    public JLabel lblBeersheba;
+    public JLabel lblEliat;
+    private JLabel lblLod;
 
     /**
      * Constructor
@@ -57,7 +69,7 @@ public class Vista extends JFrame {
     public Vista() {
         setTitle("Mi ventana");
         setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
-        setBounds(100, 100, 838, 577);
+        setBounds(100, 100, 837, 794);
 
         contentPane = new JPanel();
         contentPane.setBorder(new EmptyBorder(5, 5, 5, 5));
@@ -81,7 +93,7 @@ public class Vista extends JFrame {
         // Panel Cards con CardLayout
         // -------------------------
         panelCards = new JPanel();
-        panelCards.setBounds(0, 0, 824, 530);
+        panelCards.setBounds(0, 0, 824, 774);
         panelCards.setLayout(new CardLayout());
         contentPane.add(panelCards);
 
@@ -100,75 +112,155 @@ public class Vista extends JFrame {
         }
         
         btnMizpeRamon = new JButton("");
-        btnMizpeRamon.setBounds(524, 354, 70, 55);
+        btnMizpeRamon.setBounds(297, 500, 40, 35);
         panelMapa.add(btnMizpeRamon);
         
-        lblMizpeRamon = new JLabel("Mizpe Ramon");
+        lblMizpeRamon = new JLabel("MIZPE RAMON");
         lblMizpeRamon.setBackground(new Color(255, 255, 255));
         lblMizpeRamon.setHorizontalAlignment(SwingConstants.CENTER);
         lblMizpeRamon.setForeground(new Color(0, 0, 0));
         lblMizpeRamon.setFont(new Font("Arial", Font.BOLD, 18));
-        lblMizpeRamon.setBounds(487, 419, 150, 31);
+        lblMizpeRamon.setBounds(241, 538, 150, 31);
         panelMapa.add(lblMizpeRamon);
         
         btnAfula = new JButton("");
-        btnAfula.setBounds(578, 176, 70, 55);
+        btnAfula.addActionListener(new ActionListener() {
+        	public void actionPerformed(ActionEvent e) {
+        	}
+        });
+        btnAfula.setBounds(427, 80, 40, 35);
         panelMapa.add(btnAfula);
         
         lblAfula = new JLabel("AFULA");
         lblAfula.setHorizontalAlignment(SwingConstants.CENTER);
         lblAfula.setForeground(new Color(0, 0, 0));
         lblAfula.setFont(new Font("Arial", Font.BOLD, 18));
-        lblAfula.setBounds(538, 244, 150, 31);
+        lblAfula.setBounds(368, 125, 150, 31);
         panelMapa.add(lblAfula);
         panelMapa.add(comboBoxDias);
 
         btnTelAviv = new JButton("");
-        btnTelAviv.setBounds(239, 128, 70, 46);
+        btnTelAviv.setBounds(279, 193, 40, 35);
         panelMapa.add(btnTelAviv);
+        
+        lblTelAviv = new JLabel("TEL AVIV");
+        lblTelAviv.setHorizontalAlignment(SwingConstants.CENTER);
+        lblTelAviv.setForeground(Color.BLACK);
+        lblTelAviv.setFont(new Font("Arial", Font.BOLD, 18));
+        lblTelAviv.setBackground(Color.WHITE);
+        lblTelAviv.setBounds(223, 231, 150, 31);
+        panelMapa.add(lblTelAviv);
 
         btnLod = new JButton("");
-        btnLod.setBounds(192, 255, 55, 46);
+        btnLod.setBounds(258, 284, 40, 35);
         panelMapa.add(btnLod);
+        
+        lblLod = new JLabel("LOD");
+        lblLod.setHorizontalAlignment(SwingConstants.CENTER);
+        lblLod.setForeground(Color.BLACK);
+        lblLod.setFont(new Font("Arial", Font.BOLD, 18));
+        lblLod.setBackground(Color.WHITE);
+        lblLod.setBounds(205, 329, 150, 31);
+        panelMapa.add(lblLod);
 
         btnHaifa = new JButton("");
-        btnHaifa.setBounds(283, 41, 70, 55);
+        btnHaifa.setBounds(511, 46, 40, 35);
         panelMapa.add(btnHaifa);
+        
+        lblHaifa = new JLabel("HAIFA");
+        lblHaifa.setHorizontalAlignment(SwingConstants.CENTER);
+        lblHaifa.setForeground(Color.BLACK);
+        lblHaifa.setFont(new Font("Arial", Font.BOLD, 18));
+        lblHaifa.setBackground(Color.WHITE);
+        lblHaifa.setBounds(455, 80, 150, 31);
+        panelMapa.add(lblHaifa);
 
         btnZefat = new JButton("");
-        btnZefat.setBounds(444, 0, 70, 55);
+        btnZefat.setBounds(319, 113, 40, 35);
         panelMapa.add(btnZefat);
+        
+        lblZefat = new JLabel("ZEFAT");
+        lblZefat.setHorizontalAlignment(SwingConstants.CENTER);
+        lblZefat.setForeground(Color.BLACK);
+        lblZefat.setFont(new Font("Arial", Font.BOLD, 18));
+        lblZefat.setBackground(Color.WHITE);
+        lblZefat.setBounds(267, 152, 150, 31);
+        panelMapa.add(lblZefat);
 
         btnJerusalem = new JButton("");
-        btnJerusalem.setBounds(374, 176, 70, 55);
+        btnJerusalem.setBounds(406, 284, 40, 35);
         panelMapa.add(btnJerusalem);
+        
+        lblJerusalem = new JLabel("JERUSALEM");
+        lblJerusalem.setHorizontalAlignment(SwingConstants.CENTER);
+        lblJerusalem.setForeground(Color.BLACK);
+        lblJerusalem.setFont(new Font("Arial", Font.BOLD, 18));
+        lblJerusalem.setBackground(Color.WHITE);
+        lblJerusalem.setBounds(351, 325, 150, 31);
+        panelMapa.add(lblJerusalem);
 
         btnNazaret = new JButton("");
-        btnNazaret.setBounds(444, 89, 70, 55);
+        btnNazaret.setBounds(507, 121, 40, 35);
         panelMapa.add(btnNazaret);
+        
+        lblNazaret = new JLabel("NAZARET");
+        lblNazaret.setHorizontalAlignment(SwingConstants.CENTER);
+        lblNazaret.setForeground(Color.BLACK);
+        lblNazaret.setFont(new Font("Arial", Font.BOLD, 18));
+        lblNazaret.setBackground(Color.WHITE);
+        lblNazaret.setBounds(455, 166, 150, 31);
+        panelMapa.add(lblNazaret);
 
         btnTiberias = new JButton("");
-        btnTiberias.setBounds(604, 89, 70, 55);
+        btnTiberias.setBounds(407, 152, 40, 35);
         panelMapa.add(btnTiberias);
+        
+        lblTiberia = new JLabel("TIBERIA");
+        lblTiberia.setHorizontalAlignment(SwingConstants.CENTER);
+        lblTiberia.setForeground(Color.BLACK);
+        lblTiberia.setFont(new Font("Arial", Font.BOLD, 18));
+        lblTiberia.setBackground(Color.WHITE);
+        lblTiberia.setBounds(351, 197, 150, 31);
+        panelMapa.add(lblTiberia);
 
         btnBeersheba = new JButton("");
-        btnBeersheba.setBounds(317, 295, 70, 55);
+        btnBeersheba.setBounds(241, 392, 40, 35);
         panelMapa.add(btnBeersheba);
+        
+        lblBeersheba = new JLabel("BEERSHEBA");
+        lblBeersheba.setHorizontalAlignment(SwingConstants.CENTER);
+        lblBeersheba.setForeground(Color.BLACK);
+        lblBeersheba.setFont(new Font("Arial", Font.BOLD, 18));
+        lblBeersheba.setBackground(Color.WHITE);
+        lblBeersheba.setBounds(189, 437, 150, 31);
+        panelMapa.add(lblBeersheba);
 
         btnEilat = new JButton("");
-        btnEilat.setBounds(389, 457, 55, 46);
+        btnEilat.setBounds(391, 450, 40, 35);
         panelMapa.add(btnEilat);
+        
+        lblEliat = new JLabel("ELIAT");
+        lblEliat.setHorizontalAlignment(SwingConstants.CENTER);
+        lblEliat.setForeground(Color.BLACK);
+        lblEliat.setFont(new Font("Arial", Font.BOLD, 18));
+        lblEliat.setBackground(Color.WHITE);
+        lblEliat.setBounds(337, 495, 150, 31);
+        panelMapa.add(lblEliat);
 
         lblimgIsrael = new JLabel("");
-        lblimgIsrael.setBounds(0, 0, 824, 530);
+        lblimgIsrael.setBounds(-101, 0, 915, 834);
         panelMapa.add(lblimgIsrael);
-        ImageIcon icon = new ImageIcon(getClass().getResource("/img/Israel.png"));
+        ImageIcon icon = new ImageIcon(getClass().getResource("/img/israel3.png"));
         Image img = icon.getImage().getScaledInstance(
                 lblimgIsrael.getWidth(),
                 lblimgIsrael.getHeight(),
                 Image.SCALE_SMOOTH
         );
         lblimgIsrael.setIcon(new ImageIcon(img));
+        
+        label = new JLabel("New label");
+        label.setBounds(0, 0, 45, 13);
+        panelMapa.add(label);
 
         // -------------------------
         // Controles panelInformacion
