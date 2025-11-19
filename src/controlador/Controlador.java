@@ -10,7 +10,7 @@ import vista.Vista;
 public class Controlador implements ActionListener {
 
     private Vista vista;
-    private List<Ciudad> ciudades;
+    private static List<Ciudad> ciudades;
     private boolean actualizandoCombo = false;
 
     public Controlador(Vista vista, List<Ciudad> ciudades) {
@@ -50,14 +50,20 @@ public class Controlador implements ActionListener {
         if (e.getSource() == vista.btnHaifa) mostrarInformacionCiudad("Haifa", diaSeleccionado);
         if (e.getSource() == vista.btnJerusalem) mostrarInformacionCiudad("Jerusalem", diaSeleccionado);
         if (e.getSource() == vista.btnLod) mostrarInformacionCiudad("Lod", diaSeleccionado);
-        if (e.getSource() == vista.btnMizpeRamon) mostrarInformacionCiudad("MizpeRamon", diaSeleccionado);
+        if (e.getSource() == vista.btnMizpeRamon) mostrarInformacionCiudad("Mizpe Ramon", diaSeleccionado);
         if (e.getSource() == vista.btnNazaret) mostrarInformacionCiudad("Nazaret", diaSeleccionado);
-        if (e.getSource() == vista.btnTelAviv) mostrarInformacionCiudad("TelAviv", diaSeleccionado);
+        if (e.getSource() == vista.btnTelAviv) mostrarInformacionCiudad("Tel Aviv", diaSeleccionado);
         if (e.getSource() == vista.btnTiberias) mostrarInformacionCiudad("Tiberias", diaSeleccionado);
         if (e.getSource() == vista.btnZefat) mostrarInformacionCiudad("Zefat", diaSeleccionado);
 
         // Botón salir
-        if (e.getSource() == vista.btnSalir) abrirMapa();
+        if (e.getSource() == vista.btnSalir) {
+        	vista.lblNombreCiudad.setText("");
+            vista.lblFecha.setText("");
+            vista.lblTempMAX.setText("°C");
+            vista.lblTempMIN.setText("°C");        	
+            abrirMapa();
+        }
 
         // Sincronización de ComboBoxes
         if (e.getSource() == vista.comboBoxDias) sincronizarCombos(vista.comboBoxDias);
@@ -131,6 +137,7 @@ public class Controlador implements ActionListener {
         for (Ciudad c : ciudades) {
             if (c.getNombre().equalsIgnoreCase(nombreCiudad)) {
                 ciudad = c;
+                vista.lblNombreCiudad.setText(nombreCiudad);
                 break;
             }
         }
@@ -144,4 +151,6 @@ public class Controlador implements ActionListener {
 
         abrirInformacion();
     }
+    
+
 }
