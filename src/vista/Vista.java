@@ -101,7 +101,6 @@ public class Vista extends JFrame {
         
         btnMizpeRamon = new JButton("");
         btnMizpeRamon.setBounds(524, 354, 70, 55);
-        ponerImagenEnBoton(btnMizpeRamon, "/img/sol.png");
         panelMapa.add(btnMizpeRamon);
         
         lblMizpeRamon = new JLabel("Mizpe Ramon");
@@ -114,7 +113,6 @@ public class Vista extends JFrame {
         
         btnAfula = new JButton("");
         btnAfula.setBounds(578, 176, 70, 55);
-        ponerImagenEnBoton(btnAfula, "/img/sol.png");
         panelMapa.add(btnAfula);
         
         lblAfula = new JLabel("AFULA");
@@ -127,47 +125,38 @@ public class Vista extends JFrame {
 
         btnTelAviv = new JButton("");
         btnTelAviv.setBounds(239, 128, 70, 46);
-        ponerImagenEnBoton(btnTelAviv, "/img/sol.png");
         panelMapa.add(btnTelAviv);
 
         btnLod = new JButton("");
         btnLod.setBounds(192, 255, 55, 46);
-        ponerImagenEnBoton(btnLod, "/img/sol.png");
         panelMapa.add(btnLod);
 
         btnHaifa = new JButton("");
         btnHaifa.setBounds(283, 41, 70, 55);
-        ponerImagenEnBoton(btnHaifa, "/img/sol.png");
         panelMapa.add(btnHaifa);
 
         btnZefat = new JButton("");
         btnZefat.setBounds(444, 0, 70, 55);
-        ponerImagenEnBoton(btnZefat, "/img/sol.png");
         panelMapa.add(btnZefat);
 
         btnJerusalem = new JButton("");
         btnJerusalem.setBounds(374, 176, 70, 55);
-        ponerImagenEnBoton(btnJerusalem, "/img/sol.png");
         panelMapa.add(btnJerusalem);
 
         btnNazaret = new JButton("");
         btnNazaret.setBounds(444, 89, 70, 55);
-        ponerImagenEnBoton(btnNazaret, "/img/sol.png");
         panelMapa.add(btnNazaret);
 
         btnTiberias = new JButton("");
         btnTiberias.setBounds(604, 89, 70, 55);
-        ponerImagenEnBoton(btnTiberias, "/img/sol.png");
         panelMapa.add(btnTiberias);
 
         btnBeersheba = new JButton("");
         btnBeersheba.setBounds(317, 295, 70, 55);
-        ponerImagenEnBoton(btnBeersheba, "/img/sol.png");
         panelMapa.add(btnBeersheba);
 
         btnEilat = new JButton("");
         btnEilat.setBounds(389, 457, 55, 46);
-        ponerImagenEnBoton(btnEilat, "/img/sol.png");
         panelMapa.add(btnEilat);
 
         lblimgIsrael = new JLabel("");
