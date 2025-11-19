@@ -49,6 +49,7 @@ public class Vista extends JFrame {
     public JLabel lblMizpeRamon;
     public JButton btnMizpeRamon;
     public JButton btnSalir;
+    public JLabel lblNombreCiudad;
 
     /**
      * Constructor
@@ -184,7 +185,7 @@ public class Vista extends JFrame {
         // Controles panelInformacion
         // -------------------------
         comboBoxDiasInformacion = new JComboBox<>();
-        comboBoxDiasInformacion.setBounds(246, 24, 279, 31);
+        comboBoxDiasInformacion.setBounds(252, 25, 279, 31);
         for (int i = 1; i <= 4; i++) {
             comboBoxDiasInformacion.addItem("Día " + i);
         }
@@ -193,21 +194,21 @@ public class Vista extends JFrame {
         lblInformacionFecha = new JLabel("Fecha:");
         lblInformacionFecha.setFont(new Font("Arial", Font.BOLD, 18));
         lblInformacionFecha.setForeground(new Color(0, 255, 51));
-        lblInformacionFecha.setBounds(325, 103, 150, 31);
+        lblInformacionFecha.setBounds(323, 204, 150, 31);
         lblInformacionFecha.setHorizontalAlignment(JLabel.CENTER);
         panelInformacion.add(lblInformacionFecha);
 
         lblInformacionTempMAX = new JLabel("Temperatura MAX:");
         lblInformacionTempMAX.setFont(new Font("Arial", Font.BOLD, 18));
         lblInformacionTempMAX.setForeground(Color.RED);
-        lblInformacionTempMAX.setBounds(105, 246, 200, 31);
+        lblInformacionTempMAX.setBounds(105, 292, 200, 31);
         lblInformacionTempMAX.setHorizontalAlignment(JLabel.CENTER);
         panelInformacion.add(lblInformacionTempMAX);
 
         lblInformacionTempMIN = new JLabel("Temperatura MIN:");
         lblInformacionTempMIN.setFont(new Font("Arial", Font.BOLD, 18));
         lblInformacionTempMIN.setForeground(new Color(102, 255, 255));
-        lblInformacionTempMIN.setBounds(505, 246, 200, 31);
+        lblInformacionTempMIN.setBounds(505, 292, 200, 31);
         lblInformacionTempMIN.setHorizontalAlignment(JLabel.CENTER);
         panelInformacion.add(lblInformacionTempMIN);
 
@@ -216,21 +217,21 @@ public class Vista extends JFrame {
         lblFecha = new JLabel(" ");
         lblFecha.setFont(new Font("Arial", Font.BOLD, 18));
         lblFecha.setForeground(colorValores);
-        lblFecha.setBounds(323, 161, 150, 31);
+        lblFecha.setBounds(323, 235, 150, 31);
         lblFecha.setHorizontalAlignment(JLabel.CENTER);
         panelInformacion.add(lblFecha);
 
         lblTempMAX = new JLabel("");
-        lblTempMAX.setFont(new Font("Arial", Font.BOLD, 18));
+        lblTempMAX.setFont(new Font("Arial", Font.BOLD, 27));
         lblTempMAX.setForeground(colorValores);
-        lblTempMAX.setBounds(105, 291, 200, 31);
+        lblTempMAX.setBounds(105, 372, 200, 59);
         lblTempMAX.setHorizontalAlignment(JLabel.CENTER);
         panelInformacion.add(lblTempMAX);
 
         lblTempMIN = new JLabel(" ");
-        lblTempMIN.setFont(new Font("Arial", Font.BOLD, 18));
+        lblTempMIN.setFont(new Font("Arial", Font.BOLD, 27));
         lblTempMIN.setForeground(colorValores);
-        lblTempMIN.setBounds(505, 303, 200, 31);
+        lblTempMIN.setBounds(505, 372, 200, 59);
         lblTempMIN.setHorizontalAlignment(JLabel.CENTER);
         panelInformacion.add(lblTempMIN);
         
@@ -245,6 +246,12 @@ public class Vista extends JFrame {
         btnSalir.setOpaque(true);
         btnSalir.setHorizontalAlignment(SwingConstants.CENTER);
         panelInformacion.add(btnSalir);
+        
+        lblNombreCiudad = new JLabel("Nombre Ciudad");
+        lblNombreCiudad.setHorizontalAlignment(SwingConstants.CENTER);
+        lblNombreCiudad.setFont(new Font("Arial", Font.BOLD, 26));
+        lblNombreCiudad.setBounds(252, 66, 279, 49);
+        panelInformacion.add(lblNombreCiudad);
 
     }
 
@@ -292,5 +299,4 @@ public class Vista extends JFrame {
             }
         });
     }
-
 }
