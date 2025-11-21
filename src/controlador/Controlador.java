@@ -183,16 +183,34 @@ public class Controlador implements ActionListener {
         for (Ciudad c : ciudades) {
             if (c.getNombre().equalsIgnoreCase(nombreCiudad)) {
                 ciudad = c;
-                vista.lblNombreCiudad.setText(nombreCiudad);
+                vista.lblNombreCiudad.setText((nombreCiudad).toUpperCase());
+
+                // NUEVO → actualizar la foto de la ciudad
+                actualizarFotoCiudad(nombreCiudad);
                 break;
             }
         }
 
         if (ciudad != null && dia < ciudad.getPronosticos().size()) {
             Ciudad.Pronostico pron = ciudad.getPronosticos().get(dia);
+
             vista.lblFecha.setText(pron.getFecha());
             vista.lblTempMAX.setText(pron.getMaxTemp() + "°C");
             vista.lblTempMIN.setText(pron.getMinTemp() + "°C");
+
+            // icono del pronóstico
+            String rutaIcono = obtenerIconoSegunCodigo(pron.getCodigoIcono());
+            vista.ponerImagenEnLabel(vista.lblIconoInformacion, rutaIcono);
         }
+    }
+
+    
+    
+    private void actualizarFotoCiudad(String nombreCiudad) {
+        if (nombreCiudad == null) return;
+
+        String ruta = "/img/" + nombreCiudad.replace(" ", "") + ".jpg";
+
+        vista.ponerImagenEnLabel(vista.lblFotoCiudad, ruta);
     }
 }
